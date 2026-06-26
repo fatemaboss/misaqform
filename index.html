@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Misaaq Takhmeen Form</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f0ede8;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid #e2ddd7;
+    margin-bottom: 1rem;
+  }
+
+  .brand {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9a8f83;
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1714;
+    margin-bottom: 0.25rem;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #9a8f83;
+    margin-bottom: 1.75rem;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9a8f83;
+    margin: 1.5rem 0 0.75rem;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ede9e3;
+  }
+
+  .section-title:first-of-type { margin-top: 0; }
+
+  .field { margin-bottom: 1rem; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #5c544c;
+    margin-bottom: 5px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd8d2;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #1a1714;
+    background: #faf9f7;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus {
+    border-color: #8b7355;
+    box-shadow: 0 0 0 3px rgba(139,115,85,0.12);
+    background: #fff;
+  }
+
+  input::placeholder { color: #bbb5ae; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .generate-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2b2520;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-top: 0.5rem;
+  }
+
+  .generate-btn:hover { background: #3d342c; }
+  .generate-btn:active { transform: scale(0.99); }
+
+  .error {
+    display: none;
+    margin-top: 0.75rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fdf0f0;
+    color: #8c2020;
+    border: 1px solid #f0baba;
+  }
+
+  .instructions {
+    background: #faf9f7;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    border: 1px solid #e8e3dc;
+    font-size: 13px;
+    color: #5c544c;
+    line-height: 1.6;
+  }
+
+  .instructions p { margin-bottom: 0.5rem; }
+  .instructions p:last-child { margin-bottom: 0; }
+  .instructions strong { color: #2b2520; }
+
+  @media (max-width: 440px) {
+    .row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="card">
+    <p class="brand">Dawoodi Bohra — Misaaq</p>
+    <h1>ميثاق فارم — Takhmeen</h1>
+    <p class="subtitle">Fill in the details below to generate the Misaaq Takhmeen PDF</p>
+
+    <p class="section-title">Farzand Details — فرزند ني Details</p>
+
+    <div class="row">
+      <div class="field">
+        <label for="token">Token No</label>
+        <input type="text" id="token" placeholder="e.g. 001" />
+      </div>
+      <div class="field">
+        <label for="its">ITS No</label>
+        <input type="text" id="its" placeholder="7-digit ITS" inputmode="numeric" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Full name" />
+    </div>
+
+    <div class="field">
+      <label for="place">Place &amp; Mohallah</label>
+      <input type="text" id="place" placeholder="City and Mohallah" />
+    </div>
+
+    <div class="field">
+      <label for="mobile">Mobile No</label>
+      <input type="tel" id="mobile" placeholder="+91 or local number" inputmode="numeric" />
+    </div>
+
+    <p class="section-title">Takhmeen — تخمين</p>
+
+    <div class="row">
+      <div class="field">
+        <label for="njawa">نجوى الشكر (ط ع)</label>
+        <input type="text" id="njawa" placeholder="Amount" inputmode="numeric" />
+      </div>
+      <div class="field">
+        <label for="sila">صلة الامام (ع م)</label>
+        <input type="text" id="sila" placeholder="Amount" inputmode="numeric" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="hadiya">هدية السلام</label>
+        <input type="text" id="hadiya" placeholder="Amount" inputmode="numeric" />
+      </div>
+      <div class="field">
+        <label for="sarkari">سركاري لاگٹ</label>
+        <input type="text" id="sarkari" placeholder="Amount" inputmode="numeric" />
+      </div>
+    </div>
+
+    <button class="generate-btn" onclick="generatePDF()">Generate &amp; Download PDF</button>
+    <div class="error" id="error-msg">Please fill in Token No, ITS No, and Name before generating.</div>
+  </div>
+
+  <div class="instructions">
+    <p><strong>Instructions:</strong></p>
+    <p>This form is for Indian nationals registering for Misaaq. Fill all fields, then click Generate to download your completed Takhmeen form.</p>
+    <p>After downloading, WhatsApp the PDF to <strong>+91 88664 85353</strong>.</p>
+    <p>Login to <strong>ITS52.com</strong> on the live date to complete Self Allocation.</p>
+  </div>
+
+</div>
+
+<script>
+  function generatePDF() {
+    var token   = document.getElementById('token').value.trim();
+    var its     = document.getElementById('its').value.trim();
+    var name    = document.getElementById('name').value.trim();
+    var place   = document.getElementById('place').value.trim();
+    var mobile  = document.getElementById('mobile').value.trim();
+    var njawa   = document.getElementById('njawa').value.trim();
+    var sila    = document.getElementById('sila').value.trim();
+    var hadiya  = document.getElementById('hadiya').value.trim();
+    var sarkari = document.getElementById('sarkari').value.trim();
+
+    var errEl = document.getElementById('error-msg');
+    if (!token || !its || !name) {
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+
+    var { jsPDF } = window.jspdf;
+    var doc = new jsPDF({ unit: 'pt', format: 'a4' });
+
+    var pw = doc.internal.pageSize.getWidth();
+    var ph = doc.internal.pageSize.getHeight();
+
+    var margin = 50;
+    var tableLeft = margin;
+    var tableRight = pw - margin;
+    var tableWidth = tableRight - tableLeft;
+
+    // ── Outer border ──
+    doc.setDrawColor(80, 70, 60);
+    doc.setLineWidth(1.5);
+    doc.rect(margin - 8, 40, tableWidth + 16, ph - 80);
+
+    // ── Inner border ──
+    doc.setLineWidth(0.5);
+    doc.rect(margin - 2, 46, tableWidth + 4, ph - 92);
+
+    var y = 80;
+
+    // ── Title: ميثاق فارم ──
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(18);
+    doc.setTextColor(30, 24, 18);
+    doc.text('\u0645\u064A\u062B\u0627\u0642 \u0641\u0627\u0631\u0645', pw / 2, y, { align: 'center' });
+
+    y += 28;
+    doc.setLineWidth(0.5);
+    doc.setDrawColor(180, 170, 160);
+    doc.line(tableLeft, y, tableRight, y);
+
+    // ── Sub-title: فرزند ني Details ──
+    y += 22;
+    doc.setFontSize(13);
+    doc.setFont('helvetica', 'normal');
+    doc.text('\u0641\u0631\u0632\u0646\u062F \u0646\u06CC Details', pw / 2, y, { align: 'center' });
+
+    y += 16;
+    doc.line(tableLeft, y, tableRight, y);
+
+    // ── Data rows ──
+    var rowH = 36;
+    var labelW = 140;
+
+    function dataRow(label, value, yPos) {
+      doc.setDrawColor(180, 170, 160);
+      doc.setLineWidth(0.4);
+      doc.rect(tableLeft, yPos, tableWidth, rowH);
+
+      doc.setFillColor(248, 246, 242);
+      doc.rect(tableLeft, yPos, labelW, rowH, 'F');
+
+      doc.line(tableLeft + labelW, yPos, tableLeft + labelW, yPos + rowH);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(50, 42, 34);
+      doc.text(label, tableLeft + 8, yPos + rowH / 2 + 4);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(20, 16, 12);
+      doc.text(value || '', tableLeft + labelW + 10, yPos + rowH / 2 + 4);
+    }
+
+    dataRow('TOKEN NO', token, y);       y += rowH;
+    dataRow('ITS  NO',  its,   y);       y += rowH;
+    dataRow('NAME',     name,  y);       y += rowH;
+
+    // Place & Mohallah — taller row
+    var tallH = 52;
+    doc.setDrawColor(180, 170, 160);
+    doc.setLineWidth(0.4);
+    doc.rect(tableLeft, y, tableWidth, tallH);
+    doc.setFillColor(248, 246, 242);
+    doc.rect(tableLeft, y, labelW, tallH, 'F');
+    doc.line(tableLeft + labelW, y, tableLeft + labelW, y + tallH);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(50, 42, 34);
+    doc.text('PLACE &', tableLeft + 8, y + 18);
+    doc.text('MOHALLAH', tableLeft + 8, y + 33);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(11);
+    doc.setTextColor(20, 16, 12);
+    doc.text(place || '', tableLeft + labelW + 10, y + tallH / 2 + 4);
+    y += tallH;
+
+    dataRow('MOBILE  NO', mobile, y);    y += rowH;
+
+    // ── TAKHMEEN header ──
+    doc.setFillColor(235, 228, 218);
+    doc.rect(tableLeft, y, tableWidth, rowH, 'F');
+    doc.setDrawColor(180, 170, 160);
+    doc.rect(tableLeft, y, tableWidth, rowH);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.setTextColor(30, 24, 18);
+    doc.text('TAKHMEEN', pw / 2, y + rowH / 2 + 5, { align: 'center' });
+    y += rowH;
+
+    // Arabic labels for takhmeen rows
+    function tRow(arabicLabel, value, yPos) {
+      doc.setDrawColor(180, 170, 160);
+      doc.setLineWidth(0.4);
+      doc.rect(tableLeft, yPos, tableWidth, rowH);
+
+      doc.setFillColor(252, 250, 247);
+      doc.rect(tableLeft, yPos, labelW + 40, rowH, 'F');
+      doc.line(tableLeft + labelW + 40, yPos, tableLeft + labelW + 40, yPos + rowH);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.setTextColor(50, 42, 34);
+      // Right-align Arabic label inside label cell
+      doc.text(arabicLabel, tableLeft + labelW + 35, yPos + rowH / 2 + 4, { align: 'right' });
+
+      doc.setFontSize(11);
+      doc.setTextColor(20, 16, 12);
+      doc.text(value || '', tableLeft + labelW + 50, yPos + rowH / 2 + 4);
+    }
+
+    tRow('\u0646\u062C\u0648\u0649 \u0627\u0644\u0634\u0643\u0631 \u0637\u0639', njawa,   y); y += rowH;
+    tRow('\u0635\u0644\u0629 \u0627\u0644\u0627\u0645\u0627\u0645 \u0639\u0645',   sila,    y); y += rowH;
+    tRow('\u0647\u062F\u064A\u0629 \u0627\u0644\u0633\u0644\u0627\u0645',          hadiya,  y); y += rowH;
+    tRow('\u0633\u0631\u06A9\u0627\u0631\u06CC \u0644\u0627\u06AF\u0679',         sarkari, y); y += rowH;
+
+    // ── Signature line ──
+    y += 30;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(11);
+    doc.setTextColor(60, 52, 44);
+    doc.text('_________________________', tableLeft + 20, y);
+    doc.setFontSize(10);
+    doc.text('\u062F\u0633\u062A\u062E\u0637 \u0627\u0644\u0639\u0627\u0645\u0644', tableLeft + 175, y);
+
+    // ── Instructions block ──
+    y += 40;
+    doc.setDrawColor(180, 170, 160);
+    doc.setLineWidth(0.4);
+    doc.line(tableLeft, y, tableRight, y);
+
+    y += 18;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(30, 24, 18);
+    doc.text('INSTRUCTIONS', pw / 2, y, { align: 'center' });
+
+    y += 16;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(70, 60, 52);
+
+    var instructions = [
+      'This form is for Indian nationals only. Register via Misaaq and submit this Takhmeen form.',
+      'After filling, WhatsApp to +91 88664 85353. Mumineen must use the iPhone app.',
+      'Login to ITS52.com on the live date using Farzand\'s ITS to complete Self Allocation.',
+      'Use the platform to pay Njawa al-Shukr, Silat al-Imam, Hadiyat al-Salam, and Sarkari Lakat online.'
+    ];
+
+    instructions.forEach(function(line) {
+      var wrapped = doc.splitTextToSize(line, tableWidth - 20);
+      doc.text(wrapped, pw / 2, y, { align: 'center' });
+      y += wrapped.length * 13 + 4;
+    });
+
+    // ── Download ──
+    var filename = 'Misaaq_Takhmeen_' + (its || 'form') + '.pdf';
+    doc.save(filename);
+  }
+</script>
+</body>
+</html>
